@@ -528,7 +528,7 @@ int Context::initialize(int argc, const char** argv) {
     if (taskdata_overridden && verbose("override"))
       header(format("TASKDATA override: {1}", data_dir._data));
 
-    createDefaultConfig();
+    createDefaultConfig(searchPaths);
 
     ////////////////////////////////////////////////////////////////////////////
     //
@@ -1104,7 +1104,7 @@ void Context::staticInitialization() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-void Context::createDefaultConfig() {
+void Context::createDefaultConfig(const std::vector<std::string>& searchPaths) {
   // Do we need to create a default rc?
   if (rc_file._data != "" && !rc_file.exists()) {
     // If stdout is not a file, we are probably executing in a completion context and should not
@@ -1154,7 +1154,7 @@ void Context::createDefaultConfig() {
       throw format("Could not write to '{1}'.", rc_file._data);
 
     // Load it so that it takes effect for this run.
-    config.load(rc_file);
+    config.load(rc_file._data, 1, searchPaths);
   }
 }
 

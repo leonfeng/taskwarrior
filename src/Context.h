@@ -80,7 +80,7 @@ class Context {
 
  private:
   void staticInitialization();
-  void createDefaultConfig();
+  void createDefaultConfig(const std::vector<std::string>& searchPaths);
   void updateXtermTitle();
   void updateVerbosity();
   void loadAliases();
